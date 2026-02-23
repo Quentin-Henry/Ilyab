@@ -1,0 +1,452 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: #000;
+  color: #000;
+  height: 100vh;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.panels-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+}
+
+.panel {
+  position: relative;
+  height: 100%;
+  cursor: pointer;
+  overflow: hidden;
+  transition: flex 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    min-width 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    max-width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.panel.home {
+  flex: 1 1 0%;
+  min-width: 0;
+  background: #1a1a1a;
+  color: #fff;
+  z-index: 1;
+  cursor: default;
+}
+
+.panel.lang-panel {
+  flex: 0 0 44px;
+  min-width: 44px;
+  max-width: 44px;
+  transition: flex 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    min-width 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    max-width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  border-left: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.panel.lang-panel.active {
+  flex: 0 0 540px;
+  min-width: 540px;
+  max-width: 540px;
+  cursor: default;
+  z-index: 100;
+}
+
+.panel.en {
+  background: #fff;
+  z-index: 60;
+}
+
+.panel.ru {
+  background: #fff;
+  z-index: 60;
+}
+
+.panel.ja {
+  background: #fff;
+  z-index: 60;
+}
+
+/* Graphics container */
+.graphics-container {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .graphics-container {
+    height: 100%;
+  }
+}
+
+/* Polygon */
+.polygon-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+#polygon-canvas {
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+/* Text overlay */
+.text-overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.lang-active .panel.home .text-overlay {
+  opacity: 0;
+}
+
+#text-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* Tab styling — thin, elegant */
+.panel-tab {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #000;
+  opacity: 0.35;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 100;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.panel.lang-panel:hover .panel-tab {
+  opacity: 0.7;
+}
+
+/* Panel content */
+.panel-content {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  padding: 3.5rem;
+  padding-left: 80px;
+  padding-right: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 1;
+  pointer-events: none;
+  transition: none;
+}
+
+.panel.lang-panel.active .panel-content {
+  pointer-events: auto;
+}
+
+.panel.home .panel-content {
+  padding-left: 3.5rem;
+  width: 100%;
+}
+
+.panel.home .panel-content {
+  pointer-events: auto;
+}
+
+/* Typography — Helvetica, tight, graphic */
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  margin-bottom: 0.6rem;
+}
+
+.title {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.4;
+  margin-bottom: 2rem;
+}
+
+.description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 480px;
+  opacity: 0.7;
+  margin-bottom: 2.5rem;
+  font-weight: 400;
+}
+
+/* Contact — compact, horizontal grouping */
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.contact-primary {
+  display: flex;
+  gap: 0;
+  margin-bottom: 0.75rem;
+  width: 100%;
+}
+
+.contact a {
+  font-family: "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #000;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  letter-spacing: 0.02em;
+}
+
+.contact a:first-child {
+  border-radius: 3px 0 0 3px;
+}
+
+.contact a:nth-child(2) {
+  border-left: none;
+}
+
+.contact a:nth-child(3) {
+  border-left: none;
+  border-radius: 0 3px 3px 0;
+}
+
+.contact a:hover {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+.contact a .icon {
+  display: none;
+}
+
+.contact-cta {
+  width: 100%;
+}
+
+.contact-cta a {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.65rem 1.25rem;
+  background: var(--polygon-color, #000);
+  color: var(--polygon-text, #fff);
+  border: 1px solid var(--polygon-color, #000);
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: filter 0.2s ease;
+}
+
+.contact-cta a:hover {
+  filter: brightness(0.85);
+}
+
+.contact-cta a .arrow {
+  font-size: 0.85rem;
+  transition: transform 0.2s ease;
+}
+
+.contact-cta a:hover .arrow {
+  transform: translateY(1px);
+}
+
+/* ---- MOBILE ---- */
+@media (max-width: 768px) {
+  .panels-container {
+    flex-direction: column;
+  }
+
+  .panel {
+    height: auto;
+    transition: flex 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .panel.home {
+    flex: 1 1 0%;
+    min-width: 100%;
+    min-height: 120px;
+  }
+
+  /* When a lang panel is active, home still takes remaining space */
+  body.lang-active .panel.home {
+    flex: 1 1 0%;
+    min-height: 60px;
+  }
+
+  .panel.lang-panel {
+    flex: 0 0 44px;
+    min-width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+    border-left: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    transition: flex 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .panel.lang-panel.active {
+    flex: 0 0 auto;
+    min-height: 0;
+    max-width: 100%;
+    min-width: 100%;
+    overflow-y: auto;
+  }
+
+  body.lang-active .panel.lang-panel:not(.active) {
+    flex: 0 0 36px;
+    min-height: 36px;
+  }
+
+  .polygon-container {
+    width: 100vw;
+    height: 100%;
+  }
+
+  #polygon-canvas,
+  #text-canvas {
+    width: 100%;
+    height: 100%;
+  }
+
+  .panel-tab {
+    writing-mode: horizontal-tb;
+    transform: rotate(0deg);
+    width: 100%;
+    height: 44px;
+    top: 0;
+    left: 0;
+    bottom: auto;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    opacity: 0.5;
+    transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .panel.lang-panel.active .panel-tab {
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  body.lang-active .panel.lang-panel:not(.active) .panel-tab {
+    height: 36px;
+    font-size: 0.5rem;
+  }
+
+  .panel-content {
+    position: relative;
+    padding: 1.5rem 1.5rem 1.5rem 1.5rem;
+    padding-top: 56px;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    justify-content: flex-start;
+    transition: padding-top 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .panel.lang-panel.active .panel-content {
+    padding-top: 1.5rem;
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
+    margin-bottom: 0.35rem;
+  }
+
+  .title {
+    font-size: 0.6rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .description {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-primary {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .contact a {
+    font-size: 0.7rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 0 !important;
+  }
+
+  .contact a:nth-child(2) {
+    border-left: 1px solid rgba(0, 0, 0, 0.15);
+    border-top: none;
+  }
+
+  .contact a:nth-child(3) {
+    border-left: 1px solid rgba(0, 0, 0, 0.15);
+    border-top: none;
+  }
+
+  .contact a:first-child {
+    border-radius: 3px 3px 0 0 !important;
+  }
+
+  .contact a:last-child {
+    border-radius: 0 0 3px 3px !important;
+  }
+
+  .contact-cta {
+    margin-top: 0.75rem;
+  }
+
+  .contact-cta a {
+    width: 100%;
+    justify-content: center;
+  }
+}
